@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Swayam Bhoyar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a gamer-creator's personal site, confident and clean
+   IDEA a battle-royale player profile: drop map, HUD stats, match history, loadout
+   PICTURE a tactical contour map of the drop zone, flight path and safe zone landing on Nagpur
+   COLOUR olive-black ground, sand map paper, flare orange accent, white zone line
+   TYPE Chakra Petch (HUD lettering) + Barlow
+   LAYOUT laptop: full-width map with player card in its lower-left; phone: map band, then card, then stats */
+:root{color-scheme:dark;--bg:#141a12;--panel:#1d251a;--line:#34402f;--ink:#eef0e6;--mute:#b4bba7;--sand:#d9cba6;--flare:#ff5a1f;--zone:#ffffff}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3{font-family:"Chakra Petch",system-ui,sans-serif;line-height:1.05;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h2{font-size:clamp(28px,4vw,40px)}
+h3{font-size:20px}
+p{margin:0}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(40px,5vw,72px) max(5vw,16px)}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:8px 20px;flex-wrap:wrap;padding:12px max(5vw,16px)}
+.logo{font:700 18px "Chakra Petch",sans-serif;text-decoration:none;display:flex;align-items:center;gap:10px}
+.logo b{display:grid;place-items:center;width:34px;height:34px;background:var(--flare);color:#140c06;clip-path:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%);font-size:14px}
+.links{display:flex;gap:4px 18px;flex-wrap:wrap;margin-left:auto}
+.links a{text-decoration:none;color:var(--mute);font-weight:600;padding:8px 0}
+.links a:hover,.links a:focus-visible{color:var(--ink)}
+.hero{display:grid;background:#1a2216}
+.map{position:relative;height:clamp(300px,52vw,600px);grid-area:1/1}
+.map svg{position:absolute;inset:0;width:100%;height:100%}
+.card{grid-area:1/1;align-self:end;justify-self:start;margin:0 0 clamp(20px,4vw,48px) max(5vw,16px);max-width:560px;background:var(--bg);border:1px solid var(--line);padding:clamp(20px,3vw,32px);display:grid;grid-template-columns:auto 1fr;gap:20px;align-items:center;clip-path:polygon(0 0,calc(100% - 22px) 0,100% 22px,100% 100%,0 100%)}
+.avatar{width:96px;height:110px;background:var(--sand);color:#1b2216;display:grid;place-items:center;font:700 34px "Chakra Petch",sans-serif;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
+.card .role{color:var(--flare);font-weight:600;margin-bottom:6px}
+.card h1{font-size:clamp(40px,6vw,68px)}
+.card p.sub{color:var(--mute);margin-top:10px;grid-column:1/-1}
+.tags{display:flex;flex-wrap:wrap;gap:8px;grid-column:1/-1}
+.tag{border:1px solid var(--line);padding:4px 12px;font-size:14px;font-weight:600;color:var(--sand)}
+.hud{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px;margin-top:28px}
+.stat{background:var(--panel);padding:20px 22px;border-left:4px solid var(--flare)}
+.stat strong{display:block;font:700 clamp(36px,5vw,52px)/1 "Chakra Petch",sans-serif;white-space:nowrap}
+.stat span{color:var(--mute);font-weight:500}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px;margin-bottom:28px}
+.head p{color:var(--mute);max-width:52ch}
+.about{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.about p+p{margin-top:14px}
+.about .lead{font-size:clamp(20px,2.2vw,24px);line-height:1.4;color:var(--ink)}
+.facts{display:grid;gap:0;border-top:1px solid var(--line)}
+.facts div{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}
+.facts dt{color:var(--mute)}
+.facts dd{margin:0;font-weight:600;text-align:right}
+.feed{display:grid;gap:10px}
+.row{display:grid;grid-template-columns:120px minmax(0,1fr) auto;gap:20px;align-items:center;background:var(--panel);padding:18px 22px}
+.row .kind{font:700 14px "Chakra Petch",sans-serif;color:#140c06;background:var(--sand);padding:4px 10px;justify-self:start}
+.row .kind.work{background:var(--flare)}
+.row p{color:var(--mute);margin-top:4px}
+.row .where{color:var(--sand);font-weight:600;white-space:nowrap}
+.alt{background:#10150e}
+.load{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,3vw,40px)}
+.slots{display:grid;gap:10px}
+.slot{display:grid;grid-template-columns:52px minmax(0,1fr);gap:16px;align-items:center;background:var(--panel);padding:14px 18px}
+.slot i{font-style:normal;display:grid;place-items:center;width:52px;height:52px;background:#2a3524;color:var(--sand);font:700 18px "Chakra Petch",sans-serif}
+.slot.main i{background:var(--flare);color:#140c06}
+.slot p{color:var(--mute);font-size:15px}
+.meter{height:6px;background:#2a3524;margin-top:8px}
+.meter b{display:block;height:100%;background:var(--sand)}
+.load h3{margin-bottom:14px;color:var(--sand)}
+.chan{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px}
+.ch{background:var(--panel);padding:20px 22px;display:grid;gap:6px;text-decoration:none;border:1px solid transparent}
+a.ch:hover,a.ch:focus-visible{border-color:var(--flare)}
+.ch .ic{width:40px;height:40px;display:grid;place-items:center;background:#2a3524;color:var(--flare);margin-bottom:6px}
+.ch .ic svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ch .ic svg .f{fill:currentColor;stroke:none}
+.ch b{font:700 20px "Chakra Petch",sans-serif}
+.ch span{color:var(--mute)}
+.ch em{font-style:normal;color:var(--sand);font-weight:600;font-size:14px}
+.cta{background:var(--flare);color:#140c06}
+.cta .wrap{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px;align-items:center}
+.cta h2{font-size:clamp(32px,5vw,52px)}
+.cta p{font-size:18px;font-weight:500}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;background:#140c06;color:#fff;font:700 16px "Chakra Petch",sans-serif;text-decoration:none;margin:6px 8px 0 0}
+.btn.ghost{background:transparent;border:2px solid #140c06;color:#140c06}
+.btn:focus-visible,.links a:focus-visible,a.ch:focus-visible{outline:3px solid var(--zone);outline-offset:3px}
+footer{padding:28px max(5vw,16px);color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+@media(max-width:760px){.about,.load,.cta .wrap{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:minmax(0,1fr)}.row .where{white-space:normal}}
+@media(max-width:600px){.hero{grid-template-rows:auto auto}.map{grid-area:1/1;height:260px}.card{grid-area:2/1;margin:-36px 16px 0;justify-self:stretch;position:relative}.avatar{width:72px;height:84px;font-size:26px}.links{margin-left:0;width:100%}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#plane,#path{animation:none!important}}
+body{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32'%3E%3Cg fill='none' stroke='%23ff5a1f' stroke-width='2'%3E%3Ccircle cx='16' cy='16' r='9'/%3E%3Cpath d='M16 1v8M16 23v8M1 16h8M23 16h8'/%3E%3C/g%3E%3Ccircle cx='16' cy='16' r='1.6' fill='%23fff'/%3E%3C/svg%3E") 16 16,crosshair}
+a,button{cursor:inherit}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50}
+.map::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(20,26,18,.07) 0 2px,transparent 2px 4px);pointer-events:none}
+.compass{position:absolute;top:14px;left:50%;transform:translateX(-50%);display:flex;gap:clamp(10px,2.4vw,26px);font:700 15px "Chakra Petch",sans-serif;color:#1d251a;background:rgba(226,214,180,.85);padding:4px 16px;border:1px solid #8a7d57;z-index:1;white-space:nowrap}
+.compass b{color:var(--flare)}
+.hudtag{position:absolute;right:max(5vw,16px);top:14px;z-index:1;background:#1d251a;color:var(--sand);font:700 14px "Chakra Petch",sans-serif;padding:6px 12px;display:flex;gap:8px;align-items:center}
+.hudtag i{width:9px;height:9px;border-radius:50%;background:var(--flare);animation:blink 1.2s steps(2) infinite}
+.card::before{content:"";position:absolute;inset:8px;border:1px dashed var(--line);pointer-events:none}
+.card{position:relative}
+.btn,.links a,.ch,.slot,.stat,.row{transition:transform .15s,text-shadow .15s}
+.btn:hover{text-shadow:2px 0 var(--zone),-2px 0 #4d7fd6}
+.slot:hover,.row:hover,.stat:hover{transform:translateX(4px)}
+.feedtoast{position:fixed;right:16px;bottom:16px;z-index:60;display:grid;gap:6px;pointer-events:none}
+.feedtoast div{background:rgba(20,26,18,.92);border-left:3px solid var(--flare);padding:8px 14px;font:600 14px Barlow,sans-serif;color:var(--ink);animation:toast 2.6s forwards}
+.feedtoast b{color:var(--flare);font-family:"Chakra Petch",sans-serif}
+@keyframes toast{0%{opacity:0;transform:translateX(20px)}10%,80%{opacity:1;transform:none}100%{opacity:0}}
+@keyframes blink{50%{opacity:.2}}
+@media(max-width:600px){.compass{font-size:12px;gap:10px;padding:3px 10px}.hudtag{display:none}}
+@media(prefers-reduced-motion:reduce){.hudtag i,.feedtoast div{animation:none}}
+@keyframes fly{from{offset-distance:0%}to{offset-distance:100%}}
+@keyframes dash{to{stroke-dashoffset:-40}}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="logo" href="#top"><b>SB</b>Swayam Bhoyar</a>
+  <div class="links">
+    <a href="#about">Profile</a><a href="#history">Match history</a><a href="#loadout">Loadout</a><a href="#channels">Channels</a><a href="#collab">Collab</a>
+  </div>
+</div></nav>
+
+<header class="hero" id="top">
+  <div class="map" aria-hidden="true">
+    <div class="compass"><span>NW</span><span>330</span><b>N</b><span>15</span><span>30</span><span>NE</span><span>60</span><span>75</span><b>E</b></div>
+    <div class="hudtag"><i></i>Squad ready</div>
+    <svg id="map" viewBox="0 0 1200 600" preserveAspectRatio="xMidYMid slice"></svg>
+  </div>
+  <div class="card">
+    <div class="avatar" id="avatar">SB</div>
+    <div>
+      <p class="role">Engineer · Gamer · Creator</p>
+      <h1>Swayam Bhoyar</h1>
+    </div>
+    <p class="sub">Mechanical engineering student in Nagpur who streams, edits and shoots films. Always in for a creative collab.</p>
+    <div class="tags"><span class="tag">BGMI main</span><span class="tag">PC gamer</span><span class="tag">Filmmaker</span><span class="tag">Investor</span><span class="tag">Nagpur</span></div>
+  </div>
+</header>
+
+<section class="band" aria-label="Stats"><div class="wrap">
+  <div class="hud" id="hud"></div>
+</div></section>
+
+<section class="band alt" id="about"><div class="wrap about">
+  <div>
+    <h2 style="margin-bottom:20px">Player profile</h2>
+    <p class="lead">I'm a mechanical engineering student at G H Raisoni College of Engineering, Hingna, and a creator at heart.</p>
+    <p>Off the drawing board, I'm live on stream, editing a video, or behind a camera shooting a film. I've hosted 100+ gaming live streams and built a YouTube channel of 192+ subscribers.</p>
+    <p>Before engineering, I studied at Mundle Public School and prepared for JEE at Resonance in 11th and 12th, while staying active in athletics. Real-world shop-floor time came from internships with Indian Railways and Hyundai.</p>
+    <p>Outside engineering and gaming, I follow the stock market closely and have a few years of experience running an active portfolio.</p>
+  </div>
+  <dl class="facts">
+    <div><dt>Based in</dt><dd>Nagpur, Maharashtra</dd></div>
+    <div><dt>Studying</dt><dd>Mechanical Engineering</dd></div>
+    <div><dt>College</dt><dd>G H Raisoni CoE, Hingna</dd></div>
+    <div><dt>Main game</dt><dd>BGMI</dd></div>
+    <div><dt>On PC</dt><dd>PUBG PC, Minecraft</dd></div>
+    <div><dt>Also into</dt><dd>Stock market investing</dd></div>
+    <div><dt>Open to</dt><dd>Creative collabs</dd></div>
+  </dl>
+</div></section>
+
+<section class="band" id="history"><div class="wrap">
+  <div class="head"><h2>Match history</h2><p>Education and work, latest first.</p></div>
+  <div class="feed" id="feed"></div>
+</div></section>
+
+<section class="band alt" id="loadout"><div class="wrap">
+  <div class="head"><h2>Loadout</h2><p>The games I play and the skills I bring to a project.</p></div>
+  <div class="load">
+    <div><h3>Games</h3><div class="slots" id="games"></div></div>
+    <div><h3>Skills</h3><div class="slots" id="skills"></div></div>
+  </div>
+</div></section>
+
+<section class="band" id="channels"><div class="wrap">
+  <div class="head"><h2>Channels</h2><p>Where to watch, follow and reach me.</p></div>
+  <div class="chan" id="chan"></div>
+</div></section>
+
+<section class="band cta" id="collab"><div class="wrap">
+  <div>
+    <h2>Squad up for a creative collab</h2>
+    <p style="margin-top:12px">Gaming videos, short films, edits or a stream together. Send a message and let's build something.</p>
+  </div>
+  <div id="ctaBtns"></div>
+</div></section>
+
+<canvas id="fx" aria-hidden="true"></canvas>
+<div class="feedtoast" id="toasts" aria-live="polite"></div>
+<footer><div class="wrap"><span>© 2026 Swayam Bhoyar · Nagpur</span><span>Engineer · Gamer · Creator</span></div></footer>
+
+<script>
+{
+  // Fill in a url to turn a card into a link.
+  const LINKS = {
+    youtube:'https://www.youtube.com/@swayambhoyar8844',
+    instagram:'https://www.instagram.com/swayam_bhoyar/',
+    production:'https://www.instagram.com/swayam_productions/',
+    linkedin:'https://www.linkedin.com/in/swayam-bhoyar-735a612a8'
+  };
+  const ICON = {
+    video:'<svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M10 9l5 3-5 3z" class="f"/></svg>',
+    camera:'<svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1" class="f"/></svg>',
+    clap:'<svg viewBox="0 0 24 24"><rect x="3" y="10" width="18" height="11" rx="1.5"/><path d="M3 10l2-6 16 3-1 3M8 4.6l-1.5 4.8M13 5.5l-1.5 4.5M18 6.4l-1 3.6"/></svg>',
+    work:'<svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5h6v2M3 12h18"/></svg>'
+  };
+
+  const stats = [['192+','YouTube subscribers'],['100+','Live streams hosted'],['20+','Gaming videos'],['2','Internships']];
+  const feed = [
+    ['Now','study','B.E. Mechanical Engineering','Undergraduate studies in mechanical engineering.','G H Raisoni CoE, Hingna'],
+    ['Internship','work','Hyundai','One-month industrial internship.','1 month'],
+    ['Internship','work','Indian Railways','One-week industrial internship.','1 week'],
+    ['11th–12th','study','JEE preparation','Science stream with JEE coaching.','Resonance, Nagpur'],
+    ['School','study','Schooling','School years, with athletics alongside studies.','Mundle Public School']
+  ];
+  const games = [['BG','BGMI','Main game: battle royale on mobile',true],['PC','PUBG PC','Battle royale on PC',false],['MC','Minecraft','Building and survival on PC',false]];
+  const skills = [['ED','Video editing','Gaming videos and film edits',90],['FM','Filmmaking','Shooting and directing short films',80],['LV','Live streaming','100+ gaming streams hosted',85],['ME','Mechanical engineering','Design, manufacturing and industry exposure',70],['AT','Athletics','Sport and fitness since school',65],['SM','Stock market','A few years of experience managing an active portfolio',75]];
+  const chans = [
+    ['youtube','video','Gaming channel','YouTube · @swayambhoyar8844 · 192+ subscribers, 100+ streams'],
+    ['instagram','camera','Instagram','@swayam_bhoyar · personal'],
+    ['production','clap','Swayam Productions','@swayam_productions · films and edits'],
+    ['linkedin','work','LinkedIn','Internships, engineering and markets']
+  ];
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+  document.getElementById('hud').innerHTML = stats.map(([n,l]) => `<div class="stat"><strong>${n}</strong><span>${l}</span></div>`).join('');
+  document.getElementById('feed').innerHTML = feed.map(([t,k,h,d,w]) => `<div class="row"><span class="kind ${k==='work'?'work':''}">${t}</span><div><h3>${h}</h3><p>${d}</p></div><span class="where">${w}</span></div>`).join('');
+  document.getElementById('games').innerHTML = games.map(([i,n,d,m]) => `<div class="slot ${m?'main':''}"><i>${i}</i><div><h3>${n}</h3><p>${d}</p></div></div>`).join('');
+  document.getElementById('skills').innerHTML = skills.map(([i,n,d,v]) => `<div class="slot"><i>${i}</i><div><h3>${n}</h3><p>${d}</p><div class="meter"><b style="width:${v}%"></b></div></div></div>`).join('');
+  document.getElementById('chan').innerHTML = chans.map(([k,ic,n,d]) => {
+    const u = LINKS[k];
+    return u ? `<a class="ch" href="${esc(u)}" target="_blank" rel="noopener"><i class="ic">${ICON[ic]}</i><b>${n}</b><span>${d}</span><em>Open</em></a>`
+             : `<div class="ch"><i class="ic">${ICON[ic]}</i><b>${n}</b><span>${d}</span></div>`;
+  }).join('');
+  const btns = [['instagram','Message on Instagram',''],['linkedin','Connect on LinkedIn','ghost'],['youtube','Watch on YouTube','ghost']]
+    .map(([k,l,c]) => `<a class="btn ${c}" href="${LINKS[k]?esc(LINKS[k]):'#channels'}"${LINKS[k]?' target="_blank" rel="noopener"':''}>${l}</a>`).join('');
+  document.getElementById('ctaBtns').innerHTML = btns;
+
+  // Tactical drop map
+  const svg = document.getElementById('map');
+  let seed = 7;
+  const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+  const blob = (cx, cy, r, wob) => {
+    const n = 48, pts = [];
+    const ph = [rnd()*6, rnd()*6, rnd()*6];
+    for (let i = 0; i < n; i++) {
+      const a = i / n * Math.PI * 2;
+      const rr = r * (1 + wob * (Math.sin(a*2+ph[0])*.5 + Math.sin(a*3+ph[1])*.3 + Math.sin(a*5+ph[2])*.2));
+      pts.push([cx + Math.cos(a)*rr*1.35, cy + Math.sin(a)*rr]);
+    }
+    return 'M' + pts.map(p => p.map(v => v.toFixed(1)).join(' ')).join('L') + 'Z';
+  };
+  const hills = [[260,170,150],[930,120,120],[1040,470,170],[180,500,120],[600,520,90]];
+  let contours = '';
+  hills.forEach(([x,y,r]) => {
+    seed = Math.round(x*y) % 2147483646 + 1;
+    for (let k = 1; k <= 7; k++) contours += `<path d="${blob(x,y,r*k/7,.12)}" fill="${k===1?'#cdbd94':'none'}" stroke="#a8996f" stroke-width="${k%3===0?1.6:.9}"/>`;
+  });
+  let grid = '';
+  for (let x = 0; x <= 1200; x += 100) grid += `<line x1="${x}" y1="0" x2="${x}" y2="600"/>`;
+  for (let y = 0; y <= 600; y += 100) grid += `<line x1="0" y1="${y}" x2="1200" y2="${y}"/>`;
+  const dx = 760, dy = 300;
+  svg.innerHTML = `
+    <defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e2d6b4"/><stop offset="1" stop-color="#cdbf98"/></linearGradient></defs>
+    <rect width="1200" height="600" fill="url(#g)"/>
+    <path d="M-20 360 C 180 330 300 420 470 380 S 760 250 900 300 S 1120 380 1220 340" fill="none" stroke="#8fb3a8" stroke-width="22" opacity=".7"/>
+    <path d="M-20 360 C 180 330 300 420 470 380 S 760 250 900 300 S 1120 380 1220 340" fill="none" stroke="#a9c7bd" stroke-width="10"/>
+    ${contours}
+    <g stroke="#8a7d57" stroke-width=".6" opacity=".45">${grid}</g>
+    <circle cx="${dx}" cy="${dy}" r="250" fill="none" stroke="#4d7fd6" stroke-width="4" opacity=".85"/>
+    <circle cx="${dx}" cy="${dy}" r="120" fill="#ffffff" fill-opacity=".14" stroke="#ffffff" stroke-width="4"/>
+    <path id="path" d="M40 40 L 1160 520" stroke="#1d251a" stroke-width="3" stroke-dasharray="14 6" fill="none" style="animation:dash 1.2s linear infinite"/>
+    <g id="plane" style="offset-path:path('M40 40 L 1160 520');offset-rotate:auto;animation:fly 9s linear infinite">
+      <path d="M-22 0 L 18 0 M 2 0 L -8 -16 M 2 0 L -8 16 M -18 0 L -24 -7 M -18 0 L -24 7" stroke="#1d251a" stroke-width="5" stroke-linecap="round" fill="none"/>
+    </g>
+    <line x1="${dx}" y1="${dy-70}" x2="${dx}" y2="${dy}" stroke="#1d251a" stroke-width="2" stroke-dasharray="4 4"/>
+    <path d="M${dx-26} ${dy-92} Q ${dx} ${dy-130} ${dx+26} ${dy-92} Z" fill="#ff5a1f"/>
+    <path d="M${dx-26} ${dy-92} L ${dx} ${dy-62} L ${dx+26} ${dy-92}" fill="none" stroke="#1d251a" stroke-width="1.5"/>
+    <rect x="${dx-6}" y="${dy-66}" width="12" height="14" fill="#1d251a"/>
+    <circle cx="${dx}" cy="${dy}" r="9" fill="#ff5a1f" stroke="#1d251a" stroke-width="3"/>
+    <text x="${dx+20}" y="${dy+8}" font-family="Chakra Petch, sans-serif" font-weight="700" font-size="26" fill="#1d251a" style="paint-order:stroke;stroke:#e2d6b4;stroke-width:6px">Drop: Nagpur</text>
+    <text x="${dx+20}" y="${dy+34}" font-family="Barlow, sans-serif" font-weight="600" font-size="17" fill="#3a442f" style="paint-order:stroke;stroke:#e2d6b4;stroke-width:5px">Hingna · 21.1° N, 79.0° E</text>`;
+
+  // Count-up HUD numbers
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!calm) document.querySelectorAll('.stat strong').forEach(el => {
+    const end = parseInt(el.textContent, 10), suf = el.textContent.replace(/\d+/, '');
+    const t0 = performance.now();
+    const step = t => { const k = Math.min(1, (t - t0) / 1400); el.textContent = Math.round(end * (1 - (1 - k) ** 3)) + suf; if (k < 1) requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+  });
+
+  // Tracers and blasts
+  const cv = document.getElementById('fx'), ctx = cv.getContext('2d');
+  let W = 0, H = 0, dpr = 1;
+  const size = () => { dpr = Math.min(2, devicePixelRatio || 1); W = innerWidth; H = innerHeight; cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); };
+  size(); addEventListener('resize', size);
+  const tracers = [], sparks = [], rings = [], smoke = [];
+  const R = (a, b) => a + Math.random() * (b - a);
+  const fire = () => {
+    const side = Math.random() < .5 ? -1 : 1;
+    const y = R(H * .05, H * .95), ang = R(-.35, .35) + (side < 0 ? 0 : Math.PI);
+    const n = Math.random() < .3 ? 3 : 1;
+    for (let i = 0; i < n; i++) tracers.push({x: side < 0 ? -140 - i * 70 : W + 140 + i * 70, y: y + i * 6, vx: Math.cos(ang) * R(1300, 1800), vy: Math.sin(ang) * R(1300, 1800), len: R(80, 150), life: 2});
+  };
+  const blast = (x, y, big) => {
+    const s = big ? 1.25 : 1;
+    rings.push({x, y, r: 3, max: 38 * s, a: .9});
+    rings.push({x, y, r: 2, max: 20 * s, a: .85, fill: true});
+    for (let i = 0; i < 16 * s; i++) { const a = R(0, Math.PI * 2), v = R(90, 240) * s; sparks.push({x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 40, life: R(.3, .55), max: 0, c: Math.random() < .5 ? '#ffd27a' : '#ff7a3d'}); }
+    for (let i = 0; i < 3; i++) smoke.push({x: x + R(-6, 6), y: y + R(-6, 6), r: R(4, 8), vy: R(-30, -12), life: R(.5, .8), max: 0});
+    sparks.forEach(p => p.max = p.max || p.life); smoke.forEach(p => p.max = p.max || p.life);
+  };
+  addEventListener('pointerdown', e => blast(e.clientX, e.clientY, !!e.target.closest('a,.btn,.ch,.slot,.stat,.row,.card')));
+
+  // Kill-feed toasts for navigation
+  const toasts = document.getElementById('toasts');
+  document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener('click', () => {
+    const d = document.createElement('div');
+    const b = document.createElement('b'); b.textContent = 'Swayam';
+    d.append(b, ' dropped into ' + (a.textContent.trim() || 'base'));
+    toasts.append(d); setTimeout(() => d.remove(), 2700);
+    while (toasts.children.length > 3) toasts.firstChild.remove();
+  }));
+
+  let last = performance.now(), next = 0;
+  const loop = t => {
+    const dt = Math.min(.05, (t - last) / 1000); last = t;
+    if (!calm && t > next) { fire(); next = t + R(500, 1400); }
+    ctx.clearRect(0, 0, W, H);
+    ctx.lineCap = 'round';
+    for (let i = tracers.length - 1; i >= 0; i--) {
+      const p = tracers[i]; p.x += p.vx * dt; p.y += p.vy * dt; p.life -= dt;
+      const sp = Math.hypot(p.vx, p.vy), tx = p.x - p.vx / sp * p.len, ty = p.y - p.vy / sp * p.len;
+      const g = ctx.createLinearGradient(tx, ty, p.x, p.y);
+      g.addColorStop(0, 'rgba(255,90,31,0)'); g.addColorStop(1, 'rgba(255,214,140,.75)');
+      ctx.strokeStyle = g; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(tx, ty); ctx.lineTo(p.x, p.y); ctx.stroke();
+      ctx.fillStyle = 'rgba(255,240,200,.9)'; ctx.beginPath(); ctx.arc(p.x, p.y, 1.6, 0, 7); ctx.fill();
+      if (p.life <= 0 || p.x < -400 || p.x > W + 400) tracers.splice(i, 1);
+    }
+    for (let i = smoke.length - 1; i >= 0; i--) {
+      const p = smoke[i]; p.life -= dt; p.y += p.vy * dt; p.r += 26 * dt;
+      ctx.fillStyle = `rgba(70,74,62,${Math.max(0, p.life / p.max) * .22})`; ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 7); ctx.fill();
+      if (p.life <= 0) smoke.splice(i, 1);
+    }
+    for (let i = rings.length - 1; i >= 0; i--) {
+      const r = rings[i]; r.r += (r.max - r.r) * Math.min(1, dt * 10); r.a -= dt * 2.6;
+      if (r.fill) { const g = ctx.createRadialGradient(r.x, r.y, 0, r.x, r.y, r.r); g.addColorStop(0, `rgba(255,245,210,${Math.max(0, r.a)})`); g.addColorStop(.5, `rgba(255,150,60,${Math.max(0, r.a) * .7})`); g.addColorStop(1, 'rgba(255,90,31,0)'); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(r.x, r.y, r.r, 0, 7); ctx.fill(); }
+      else { ctx.strokeStyle = `rgba(255,190,120,${Math.max(0, r.a)})`; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(r.x, r.y, r.r, 0, 7); ctx.stroke(); }
+      if (r.a <= 0) rings.splice(i, 1);
+    }
+    for (let i = sparks.length - 1; i >= 0; i--) {
+      const p = sparks[i]; p.life -= dt; p.vy += 380 * dt; p.vx *= .98; p.x += p.vx * dt; p.y += p.vy * dt;
+      ctx.strokeStyle = p.c; ctx.globalAlpha = Math.max(0, p.life / p.max) * .8; ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(p.x - p.vx * .025, p.y - p.vy * .025); ctx.stroke(); ctx.globalAlpha = 1;
+      if (p.life <= 0) sparks.splice(i, 1);
+    }
+    requestAnimationFrame(loop);
+  };
+  requestAnimationFrame(loop);
+}
+</script>
+</body>
+</html>
